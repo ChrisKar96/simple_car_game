@@ -36,13 +36,16 @@ jobs:
       - name: Install freeglut (vcpkg)
         run: vcpkg install freeglut:x64-windows
 
+      # Use bash so $VCPKG_INSTALLATION_ROOT expands (pwsh left $env:... literal last run).
       - name: Configure
-        run: >
-          cmake -B build
-          -DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake
-          -DVCPKG_TARGET_TRIPLET=x64-windows
+        shell: bash
+        run: |
+          cmake -B build \
+            -DCMAKE_TOOLCHAIN_FILE="$VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-windows
 
       - name: Build
+        shell: bash
         run: cmake --build build --config Release --parallel
 
       - name: Check binary
