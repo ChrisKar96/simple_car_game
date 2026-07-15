@@ -1,0 +1,45 @@
+# Build trees
+build/
+cmake-build-*/
+out/
+.vs/
+.vscode/
+.idea/
+
+# CMake / compile
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+compile_commands.json
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+*.idb
+*.ncb
+*.suo
+*.user
+*.aps
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+ipch/
+
+# Old VS 2008 leftovers (if re-generated)
+Debug/
+Release/
+*.vcproj.*
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db
